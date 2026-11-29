@@ -6,7 +6,7 @@ import { safeCalendly } from '@/lib/booking'
 
 // Google Apps Script web app that appends each lead to the
 // "Transparent Stories - 1% Club Leads (India)" Google Sheet.
-const LEADS_ENDPOINT = 'https://script.google.com/macros/s/PLACEHOLDER/exec'
+const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1c_9Yc_tDd0ofCS9aCDkAyO3IHhKh0ywFWzmH16uoKLLf0twxsxxMiVn-kxiDSv15zw/exec'
 
 const CURRENCIES = ['INR', 'USD', 'GBP', 'EUR', 'AED']
 const SYMBOL: Record<string, string> = { INR: '₹', USD: '$', GBP: '£', EUR: '€', AED: 'AED ' }
