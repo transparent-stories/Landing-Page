@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { toBookingHref } from '@/lib/booking'
 
 type Props = {
   text?: string
@@ -15,7 +16,7 @@ export default function PushButton({
 }: Props) {
   return (
     <Link
-      href={href}
+      href={toBookingHref(href) || '#'}
       aria-label={text}
       className={`
         group

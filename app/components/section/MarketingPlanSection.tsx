@@ -3,6 +3,7 @@
 import Image, {StaticImageData } from 'next/image'
 
 import { MarketingPlanCards } from '../ui/MarketingPlanCard'
+import { toBookingHref } from '@/lib/booking'
 
 interface MarketingPlanCard {
   title: string
@@ -84,7 +85,7 @@ export default function MarketingPlanSection({
           </p>
 
           <a
-            href={data.ctaLink}
+            href={toBookingHref(data.ctaLink)}
             className="
               mt-10
               inline-flex
