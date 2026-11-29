@@ -61,10 +61,19 @@ const TESTIMONIALS = [
   { m: 'Messaging that sticks', q: 'My favourite thing they wrote was a six-word headline. I’d spent months trying to explain our service, and there it was at the top of the homepage. I’ve started using that same line when people ask what we do.', n: 'Olivia Bennett', c: 'Brooklyn' },
 ]
 
+const CASES = [
+  { brand: 'Alan Truman', cat: 'Premium hair-styling tools', where: 'Marketplaces + Shopify', big: '₹25 Cr+', sub: 'turnover across marketplaces & Shopify', note: '₹2.5 Cr+ on Tira alone, with Bestseller tags across Nykaa.' },
+  { brand: 'Blue Tyga', cat: 'Techwear for Indian weather', where: 'Shopify', big: '₹70 Cr+', sub: 'on their own Shopify store', note: 'Own store. Own customers. Own data. No marketplace in the middle.' },
+  { brand: 'Konex', cat: 'Badminton, skates & sports gear', where: 'Blinkit + Zepto', big: '₹0 → ₹6.5 Cr', sub: 'on Blinkit and Zepto', note: 'When India wants it in 10 minutes, be on the 10-minute app.' },
+  { brand: 'Prolicious', cat: 'High-protein Indian snacks', where: 'Amazon', big: '₹4 Cr+', sub: 'turnover on Amazon, made a bestseller', note: 'Protein bhujia, puffs and pasta turned into Amazon bestsellers.' },
+  { brand: 'Giani’s', cat: 'Ice cream · since 1956', where: 'Swiggy + Zomato', big: '170 outlets', sub: 'live on Zomato, Delhi NCR', note: '4.7★ from 9.9K+ ratings on Swiggy. A 1956 legacy, now one tap away.' },
+  { brand: 'MousseStruck', cat: '100% eggless desserts · Mumbai', where: 'Swiggy + Zomato', big: 'Bestseller', sub: 'dessert brand in Mumbai on Swiggy & Zomato', note: 'Unreasonably good desserts, made one of Mumbai’s bestselling dessert brands.' },
+]
+
 const STACK = [
   ['🎯', 'Performance marketing', 'Meta and Google ads run by a dedicated media buyer, with goals tracked weekly against time.'],
   ['🎬', 'Performance creative', 'Founder Reels, real-customer moments, try-ons and UGC-style ads built to sell, not just to look good.'],
-  ['🛒', 'Marketplaces', 'Amazon, Flipkart and quick-commerce listings, A+ content and ads that lift rank and conversion.'],
+  ['🛒', 'Marketplaces', 'Amazon, Nykaa, Tira, Swiggy, Zomato, Blinkit and Zepto: listings, A+ content and ads that lift rank and conversion.'],
   ['📱', 'Website & CRO', 'Product pages that answer every question and a checkout that works with one thumb.'],
   ['🧠', 'Content plan', 'A weekly plan with the hook, the shot and the reason someone should care. Approve it in minutes.'],
   ['📊', 'Growth Grid', 'Your financials and attribution in one view, so every next rupee goes where it earns the most.'],
@@ -114,13 +123,13 @@ export default async function OnePercentClubPage() {
           </div>
           <dl className="mt-16 grid grid-cols-2 border-t border-white/10 pt-8 md:grid-cols-4">
             {[
-              ['8%', 'of revenue. No growth, no upside for us'],
-              ['₹5L+', 'monthly revenue to qualify'],
-              ['1 team', 'ads, creative, marketplaces, CRO'],
-              ['100%', 'ownership of your accounts & data'],
+              ['₹25 Cr+', 'Alan Truman turnover across marketplaces & Shopify'],
+              ['₹70 Cr+', 'Blue Tyga on its own Shopify store'],
+              ['₹0 → ₹6.5 Cr', 'Konex on Blinkit & Zepto'],
+              ['8%', 'of revenue. We grow only when you grow'],
             ].map(([b, s]) => (
               <div key={b} className="py-3 pr-6">
-                <dt className="text-3xl font-bold md:text-4xl" style={{ color: '#6EE7B7' }}>{b}</dt>
+                <dt className="text-2xl font-bold md:text-4xl" style={{ color: '#6EE7B7' }}>{b}</dt>
                 <dd className="mt-1 text-sm text-slate-400">{s}</dd>
               </div>
             ))}
@@ -132,6 +141,63 @@ export default async function OnePercentClubPage() {
       <div className="border-b" style={{ borderColor: LINE }}>
         <ClientLogosSection data={pageData.clientLogos} />
       </div>
+
+      {/* Case studies */}
+      <section id="results" className="scroll-mt-16 px-6 py-20" style={{ background: NAVY }}>
+        <div className="mx-auto max-w-6xl text-white">
+          <Eyebrow light>The proof · Six brands, six categories</Eyebrow>
+          <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">From listed to bestseller, on every app India shops on.</h2>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-xl md:grid-cols-2 lg:grid-cols-3" style={{ background: 'rgba(255,255,255,.1)' }}>
+            {CASES.map((c) => (
+              <article key={c.brand} className="flex flex-col p-7" style={{ background: '#0F2340' }}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-semibold">{c.brand}</h3>
+                  <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-slate-300">{c.where}</span>
+                </div>
+                <p className="mt-1 text-sm text-slate-400">{c.cat}</p>
+                <div className="mt-6 text-4xl font-bold tracking-tight" style={{ color: '#6EE7B7' }}>{c.big}</div>
+                <div className="mt-1 text-sm font-medium text-slate-300">{c.sub}</div>
+                <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-400">{c.note}</p>
+              </article>
+            ))}
+          </div>
+
+          {/* Scoreboard */}
+          <div className="mt-12 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="text-xs uppercase tracking-[0.15em] text-slate-400" style={{ background: 'rgba(255,255,255,.04)' }}>
+                  <th className="px-5 py-3 font-bold">Brand</th>
+                  <th className="px-5 py-3 font-bold">Where we scaled</th>
+                  <th className="px-5 py-3 font-bold">Result</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {CASES.map((c) => (
+                  <tr key={c.brand}>
+                    <td className="px-5 py-3 font-semibold">{c.brand}</td>
+                    <td className="px-5 py-3 text-slate-300">{c.where}</td>
+                    <td className="px-5 py-3 font-semibold" style={{ color: '#6EE7B7' }}>{c.big} <span className="font-normal text-slate-400">{c.sub}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Founder */}
+          <div className="mt-12 grid gap-8 rounded-xl border border-white/10 p-8 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: '#6EE7B7' }}>Why listen to us</div>
+              <p className="mt-3 text-2xl font-semibold leading-snug">“I didn’t learn e-commerce. I lived it.”</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-slate-300">
+                Shrey Jain, co-founder of Transparent Stories, took his own brand AlphaVedic to bestseller on Nykaa, Amazon and Shopify before doing it for anyone else.
+                Want proof? Ask us on the call for a warm introduction to any of these founders.
+              </p>
+            </div>
+            <Cta text="Apply to the 1% Club" />
+          </div>
+        </div>
+      </section>
 
       {/* Offer */}
       <section className="px-6 py-20">
