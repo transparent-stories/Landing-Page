@@ -110,7 +110,7 @@ export default async function OnePercentClubPage() {
           </p>
           <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
             <Cta />
-            <span className="text-sm text-slate-400">2-minute application · Strategy call on Google Meet</span>
+            <span className="text-sm text-slate-400">2-minute application · then book your strategy call</span>
           </div>
           <dl className="mt-16 grid grid-cols-2 border-t border-white/10 pt-8 md:grid-cols-4">
             {[
@@ -130,7 +130,6 @@ export default async function OnePercentClubPage() {
 
       {/* Real client logos */}
       <div className="border-b" style={{ borderColor: LINE }}>
-        <p className="pt-10 text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Brands we have scaled</p>
         <ClientLogosSection data={pageData.clientLogos} />
       </div>
 
@@ -235,7 +234,7 @@ export default async function OnePercentClubPage() {
           <ol className="mt-10 grid gap-px overflow-hidden rounded-xl md:grid-cols-4" style={{ background: 'rgba(255,255,255,.08)' }}>
             {[
               ['Apply', '2-minute form about your brand, revenue and goals.'],
-              ['Strategy call', 'Pick a time right after the form. Google Meet.'],
+              ['Strategy call', 'Pick a time on the calendar right after the form.'],
               ['Audit & plan', 'We review your ads, creative, listings and site, and build your Growth Grid.'],
               ['Scale', 'One team executes. Goals tracked weekly. You see every number.'],
             ].map(([t, d], i) => (
