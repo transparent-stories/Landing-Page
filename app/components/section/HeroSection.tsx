@@ -5,6 +5,7 @@ import Link from 'next/link'
 import DottedArrow from '../ui/DottedArrow'
 import Cloud from '../ui/Cloud'
 import Image from 'next/image'
+import { toBookingHref } from '@/lib/booking'
 
 interface HeroSectionProps {
   data: {
@@ -128,7 +129,7 @@ export default function HeroSection({ data }: HeroSectionProps) {
           {/* CTA */}
           <div className="mt-10 flex justify-center">
             <Link
-              href={data?.ctaLink || '#'}
+              href={toBookingHref(data?.ctaLink) || '#'}
               className="group relative inline-block"
               aria-label={data?.ctaText}
             >
