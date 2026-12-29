@@ -61,9 +61,10 @@ export default function BookForm() {
   useEffect(() => {
     try {
       const q = new URLSearchParams(window.location.search)
-      if (UTM_KEYS.some((k) => q.get(k))) {
+      if (UTM_KEYS.some((k) => q.get(k)) || q.get('fbclid')) {
         const v: Record<string, string> = { landingUrl: window.location.href }
         UTM_KEYS.forEach((k) => (v[k] = q.get(k) || ''))
+        if (q.get('fbclid')) v.fbclid = q.get('fbclid') || ''
         sessionStorage.setItem(UTM_STORE, JSON.stringify(v))
       }
     } catch {}
@@ -101,6 +102,11 @@ export default function BookForm() {
     const qualified = isQualified(data.monthlyRevenue)
     data.qualified = qualified ? 'Yes' : 'No'
     data.market = data.countryCode === '+91' ? 'India' : 'International'
+    // For the Conversions API: browser IDs Meta uses to match this lead to the ad click.
+    const cookie = (n: string) => document.cookie.split('; ').find((c) => c.startsWith(n + '='))?.split('=')[1] || ''
+    data.fbp = cookie('_fbp')
+    data.fbc = cookie('_fbc') || (utm.fbclid ? `fb.1.${Date.now()}.${utm.fbclid}` : '')
+    data.userAgent = navigator.userAgent
     const eventId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     data.eventId = eventId
 
