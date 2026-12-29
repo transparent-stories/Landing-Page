@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { safeCalendly } from '@/lib/booking'
 
@@ -24,6 +24,11 @@ const ROLES = ['Founder / Co-founder', 'CEO / Director', 'Marketing Head / CMO',
 const PLATFORMS = ['Meta (Facebook & Instagram)', 'Google / YouTube', 'Amazon', 'Flipkart / Myntra / Nykaa', 'Quick commerce', 'LinkedIn', 'Not running ads yet']
 const GOALS = ['Scale revenue profitably', 'Improve ROAS / lower CAC', 'Launch a new product or brand', 'Better content & creatives', 'Increase website conversion rate', 'Grow on marketplaces', 'Expand internationally']
 const ACCESS = ['Yes – happy to share ad account & analytics access', 'Yes – after the first call', 'No – not right now']
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
+const UTM_STORE = 'ts_utm'
+// Revenue bands at or above roughly Rs 5 lakh a month count as a qualified 1% Club lead.
+const isQualified = (rev: string) => !!rev && !['Pre-revenue', 'Under ₹5 lakh'].includes(rev) && !rev.startsWith('Under ')
 
 const input =
   'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-[15px] text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/15'
@@ -52,6 +57,18 @@ export default function BookForm() {
   const revenueOptions = useMemo(() => (revCur === 'INR' ? INR_REVENUE : intlRevenue(SYMBOL[revCur])), [revCur])
   const spendOptions = useMemo(() => (adCur === 'INR' ? INR_SPEND : intlSpend(SYMBOL[adCur])), [adCur])
 
+  // Keep the ad's UTM tags for this visit, even if the visitor clicks around before applying.
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search)
+      if (UTM_KEYS.some((k) => q.get(k))) {
+        const v: Record<string, string> = { landingUrl: window.location.href }
+        UTM_KEYS.forEach((k) => (v[k] = q.get(k) || ''))
+        sessionStorage.setItem(UTM_STORE, JSON.stringify(v))
+      }
+    } catch {}
+  }, [])
+
   function togglePlatform(p: string) {
     setPlatforms((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]))
   }
@@ -69,7 +86,23 @@ export default function BookForm() {
     data.adPlatform = platforms.join(', ')
     data.revenueCurrency = revCur
     data.adCurrency = adCur
-    data.source = typeof window !== 'undefined' ? window.location.href : ''
+    data.source = window.location.href
+    data.page = window.location.pathname
+    let utm: Record<string, string> = {}
+    try {
+      utm = JSON.parse(sessionStorage.getItem(UTM_STORE) || '{}')
+    } catch {}
+    data.utmSource = utm.utm_source || ''
+    data.utmMedium = utm.utm_medium || ''
+    data.utmCampaign = utm.utm_campaign || ''
+    data.utmContent = utm.utm_content || ''
+    data.utmTerm = utm.utm_term || ''
+    data.landingUrl = utm.landingUrl || window.location.href
+    const qualified = isQualified(data.monthlyRevenue)
+    data.qualified = qualified ? 'Yes' : 'No'
+    data.market = data.countryCode === '+91' ? 'India' : 'International'
+    const eventId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+    data.eventId = eventId
 
     setStatus('sending')
     try {
@@ -84,7 +117,11 @@ export default function BookForm() {
     }
     try {
       const w = window as unknown as { fbq?: (...a: unknown[]) => void }
-      w.fbq?.('track', 'Lead')
+      w.fbq?.('track', 'Lead', { content_name: '1% Club application', value: qualified ? 1 : 0, currency: 'INR' }, { eventID: eventId })
+      if (qualified) {
+        // Optimise toward this once it has 20–30 a week: brands at Rs 5 lakh+/month.
+        w.fbq?.('trackCustom', 'QualifiedLead', { revenue_band: data.monthlyRevenue, market: data.market }, { eventID: `${eventId}-q` })
+      }
     } catch {}
 
     setStatus('done')
