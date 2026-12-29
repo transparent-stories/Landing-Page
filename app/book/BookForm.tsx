@@ -128,6 +128,11 @@ export default function BookForm() {
     const url = new URL(calendly)
     if (data.name) url.searchParams.set('name', data.name)
     if (data.email) url.searchParams.set('email', data.email)
+    // Pre-fill Calendly's own questions so people don't type them twice:
+    // a1 = WhatsApp number, a2 = project details.
+    if (data.phone) url.searchParams.set('a1', `${data.countryCode || ''} ${data.phone}`.trim())
+    const details = [data.brand && `${data.brand} (${data.url || ''})`, data.monthlyRevenue && `Revenue: ${data.monthlyRevenue}`, data.adSpend && `Ad spend: ${data.adSpend}`, data.challenges].filter(Boolean).join(' | ')
+    if (details) url.searchParams.set('a2', details.slice(0, 900))
     setTimeout(() => {
       window.location.href = url.toString()
     }, 1200)
